@@ -431,13 +431,21 @@
   var notesTimer = null;
   var lastWidth = 0;
 
-  function buildNote(def, index) {
+  // Numbers run across the whole flow: problem profiles, then Loss of control, then Speak with us
+  var FLOW = ['problem-profiles', 'loss-of-control', 'speak-with-us'];
+  function firstNumber(page) {
+    var start = 1;
+    for (var i = 0; i < FLOW.length && FLOW[i] !== page; i++) start += NOTES[FLOW[i]].length;
+    return start;
+  }
+
+  function buildNote(def, index, number) {
     var note = document.createElement('div');
     note.className = 'a11y-note a11y-note--' + (index % 3);
     note.setAttribute('role', 'note');
-    note.setAttribute('aria-label', 'Improvement ' + (index + 1) + ': ' + def.title);
+    note.setAttribute('aria-label', 'Improvement ' + number + ': ' + def.title);
     note.innerHTML =
-      '<p class="a11y-note__head"><span class="a11y-note__num" aria-hidden="true">' + (index + 1) + '</span>' +
+      '<p class="a11y-note__head"><span class="a11y-note__num" aria-hidden="true">' + number + '</span>' +
       '<strong></strong></p><p class="a11y-note__found"></p><p class="a11y-note__text"></p>' +
       (def.flow ? '<p class="a11y-note__flow"></p>' : '');
     note.querySelector('strong').textContent = def.title;
@@ -494,8 +502,9 @@
 
   function showNotes() {
     hideNotes();
-    (NOTES[pageName()] || []).forEach(function (def, i) {
-      var n = { def: def, el: buildNote(def, i), mode: null };
+    var page = pageName(), start = firstNumber(page);
+    (NOTES[page] || []).forEach(function (def, i) {
+      var n = { def: def, el: buildNote(def, i, start + i), mode: null };
       n.el.addEventListener('mouseenter', function () { var t = def.target(); if (t) t.classList.add('a11y-note-target'); });
       n.el.addEventListener('mouseleave', function () { var t = def.target(); if (t) t.classList.remove('a11y-note-target'); });
       notes.push(n);

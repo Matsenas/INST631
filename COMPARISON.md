@@ -42,7 +42,7 @@ Manual testing, by a clear margin. axe told me *where* the code breaks rules, bu
 
 The Improved view keeps the site's design and content and changes only what the two assessments found, plus a few related basics. Switching back to Original restores the page exactly.
 
-### Key improvements (numbered like the post-it notes)
+### Key improvements (numbered like the post-it notes, across the whole flow)
 
 Problem profiles:
 
@@ -52,14 +52,14 @@ Problem profiles:
 
 Loss of control:
 
-1. **Byline and dates** (automated). Author names and dates go from #8e9092 at 3.2:1 to #5f6264 at 6.14:1. 1.4.3.
-2. **Named audio controls** (manual and automated). The play button reads "Play narration" or "Pause narration", the skip buttons "Skip back 10 seconds" and "Skip forward 10 seconds", and the seek slider "Playback position" with aria-valuetext like "2:15 of 45:00". 4.1.2, 1.3.1.
-3. **Evidence you can hear** (manual). The METR chart gets alt text with its takeaway, and the GPT-4o sycophancy screenshot and the Sleeper Agents figure get transcriptions. 1.1.1.
-4. **Readable call to action** (manual and automated). "Apply to speak with our team", the button that continues the flow to Speak with us, goes from 2.25:1 to 6.02:1 with a darker border. 1.4.3.
+4. **Byline and dates** (automated). Author names and dates go from #8e9092 at 3.2:1 to #5f6264 at 6.14:1. 1.4.3.
+5. **Named audio controls** (manual and automated). The play button reads "Play narration" or "Pause narration", the skip buttons "Skip back 10 seconds" and "Skip forward 10 seconds", and the seek slider "Playback position" with aria-valuetext like "2:15 of 45:00". 4.1.2, 1.3.1.
+6. **Evidence you can hear** (manual). The METR chart gets alt text with its takeaway, and the GPT-4o sycophancy screenshot and the Sleeper Agents figure get transcriptions. 1.1.1.
+7. **Readable call to action** (manual and automated). "Apply to speak with our team", the button that continues the flow to Speak with us, goes from 2.25:1 to 6.02:1 with a darker border. 1.4.3.
 
 Speak with us:
 
-1. **Readable call to action** (manual and automated). "Apply for a call" goes from 2.25:1 to 6.02:1, with a darker #00515e border that blends with the new fill. 1.4.3.
+8. **Readable call to action** (manual and automated). "Apply for a call" goes from 2.25:1 to 6.02:1, with a darker #00515e border that blends with the new fill. 1.4.3.
 
 ### Other changes in the Improved view
 
@@ -84,6 +84,6 @@ axe-core 4.10.2, WCAG 2.1 A and AA rules, 1280px wide, issues per page:
 | Loss of control | 230 (contrast 217, links in text 9, button names 3, form label 1) | 0 |
 | Speak with us | 13 (links in text 7, contrast 6) | 0 |
 
-The Improved view also has 0 issues at 375px. Zero automated issues is not the same as accessible, which is the main lesson of this comparison: changes 2 and 3 on the problem profiles page and change 3 on Loss of control are improvements axe could never have asked for.
+The Improved view also has 0 issues at 375px. Zero automated issues is not the same as accessible, which is the main lesson of this comparison: changes 2, 3 and 6 are improvements axe could never have asked for.
 
 *Note: the audio player on the live site is a third-party plugin, so in reality the player changes would be a request to the vendor. The redesign applies them from outside the plugin to show the result.*
