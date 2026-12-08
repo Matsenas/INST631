@@ -341,6 +341,7 @@
   // ---------- post-it notes on key improvements (shown in both views) ----------
 
   var MANUAL = 'Manual', AUTOMATED = 'Automated', BOTH = 'Manual and automated';
+  var ADDED = 'Added in the redesign'; // not flagged by either assessment
 
   function pageName() {
     var path = location.pathname;
@@ -417,9 +418,10 @@
     ],
     'speak-with-us': [
       {
-        title: 'Readable call to action',
-        found: BOTH,
-        text: 'White text on the bright teal button was 2.25:1, the lowest in the flow. The button is now #006d7e at 6.02:1 with a darker border. WCAG 1.4.3.',
+        title: 'Visible email label',
+        found: ADDED,
+        text: 'The "Email" label was hidden on screen, so once you start typing the placeholder disappears and nothing says what the field is for. ' +
+          'The label is now shown above the field in both application forms on this page. WCAG 3.3.2.',
         flow: 'The sample flow ends with this form. Submitting is turned off in this copy.',
         inside: true, // the card sits in a grid, so the note goes inside it rather than next to it
         target: function () { return document.querySelector('.swu-apply-card'); }
@@ -449,7 +451,7 @@
       '<strong></strong></p><p class="a11y-note__found"></p><p class="a11y-note__text"></p>' +
       (def.flow ? '<p class="a11y-note__flow"></p>' : '');
     note.querySelector('strong').textContent = def.title;
-    note.querySelector('.a11y-note__found').textContent = 'Found by: ' + def.found;
+    note.querySelector('.a11y-note__found').textContent = def.found === ADDED ? ADDED : 'Found by: ' + def.found;
     note.querySelector('.a11y-note__text').textContent = def.text;
     if (def.flow) note.querySelector('.a11y-note__flow').textContent = def.flow;
     return note;

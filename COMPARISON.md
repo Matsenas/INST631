@@ -59,7 +59,7 @@ Loss of control:
 
 Speak with us:
 
-8. **Readable call to action** (manual and automated). "Apply for a call" goes from 2.25:1 to 6.02:1, with a darker #00515e border that blends with the new fill. 1.4.3.
+8. **Visible email label** (added in the redesign, not flagged by either assessment). The "Email" label on both application forms was hidden on screen, so once you start typing the placeholder disappears and nothing says what the field is for. The label is now shown above the field. 3.3.2.
 
 ### Other changes in the Improved view
 
@@ -69,7 +69,6 @@ Speak with us:
 - White footer column headings, and the grey "Print" share button darkened to #5f6264 (6.14:1). 1.4.3.
 - Names for icon-only controls: "Share this page", "Open table of contents", "Discuss this page" and "Play video", plus names for the newsletter email fields. 4.1.2.
 - Heading levels that skip are announced in order, empty headings are hidden, and the two application forms get distinct landmark names. 1.3.1.
-- A visible "Email" label on the application forms. 3.3.2.
 - Footer link lists stay without underlines, because only links inside running text need them.
 
 My automated post suggested #00788a (5.18:1 on white, 4.75:1 on #f5f5f5). The redesign uses the slightly darker #006d7e to keep a clear margin on the grey cards.
