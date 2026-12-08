@@ -338,9 +338,8 @@
   }
 
 
-  // ---------- post-it notes on key improvements (Improved view only) ----------
+  // ---------- post-it notes on key improvements (shown in both views) ----------
 
-  var NOTES_KEY = 'a11y-notes';
   var MANUAL = 'Manual', AUTOMATED = 'Automated', BOTH = 'Manual and automated';
 
   function pageName() {
@@ -370,6 +369,7 @@
         found: BOTH,
         text: 'Each card had four links to the same page, including an empty one and an image named "Decorative post preview". ' +
           'VoiceOver read "Read more" 14 times. Now the extra links are hidden and the action reads "Read more about Loss of control". WCAG 2.4.4, 4.1.2.',
+        flow: 'The sample flow continues from this card: "Read more" opens the Loss of control profile.',
         target: function () { return document.querySelector('.card'); }
       },
       {
@@ -403,6 +403,16 @@
           var img = document.querySelector('img[src*="METR-doubling"], img[data-src*="METR-doubling"]');
           return img && (img.closest('figure, p') || img);
         }
+      },
+      {
+        title: 'Readable call to action',
+        found: BOTH,
+        text: 'White text on the bright teal "Apply to speak with our team" button was 2.25:1. It is now #006d7e at 6.02:1 with a darker border. WCAG 1.4.3.',
+        flow: 'The sample flow continues from this button to the Speak with us page.',
+        target: function () {
+          var btn = firstMatch('main a.btn-primary', function (a) { return /speak-with-us/.test(a.getAttribute('href') || ''); });
+          return btn && (btn.closest('.well') || btn);
+        }
       }
     ],
     'speak-with-us': [
@@ -410,6 +420,7 @@
         title: 'Readable call to action',
         found: BOTH,
         text: 'White text on the bright teal button was 2.25:1, the lowest in the flow. The button is now #006d7e at 6.02:1 with a darker border. WCAG 1.4.3.',
+        flow: 'The sample flow ends with this form. Submitting is turned off in this copy.',
         inside: true, // the card sits in a grid, so the note goes inside it rather than next to it
         target: function () { return document.querySelector('.swu-apply-card'); }
       }
@@ -420,10 +431,6 @@
   var notesTimer = null;
   var lastWidth = 0;
 
-  function notesWanted() {
-    try { return localStorage.getItem(NOTES_KEY) !== 'off'; } catch (e) { return true; }
-  }
-
   function buildNote(def, index) {
     var note = document.createElement('div');
     note.className = 'a11y-note a11y-note--' + (index % 3);
@@ -431,10 +438,12 @@
     note.setAttribute('aria-label', 'Improvement ' + (index + 1) + ': ' + def.title);
     note.innerHTML =
       '<p class="a11y-note__head"><span class="a11y-note__num" aria-hidden="true">' + (index + 1) + '</span>' +
-      '<strong></strong></p><p class="a11y-note__found"></p><p class="a11y-note__text"></p>';
+      '<strong></strong></p><p class="a11y-note__found"></p><p class="a11y-note__text"></p>' +
+      (def.flow ? '<p class="a11y-note__flow"></p>' : '');
     note.querySelector('strong').textContent = def.title;
     note.querySelector('.a11y-note__found').textContent = 'Found by: ' + def.found;
     note.querySelector('.a11y-note__text').textContent = def.text;
+    if (def.flow) note.querySelector('.a11y-note__flow').textContent = def.flow;
     return note;
   }
 
@@ -503,13 +512,8 @@
     notes = [];
   }
 
-  function syncNotes(bar) {
-    var on = improved && notesWanted();
-    var btn = bar.querySelector('.a11y-toolbar__notes');
-    btn.hidden = !improved;
-    btn.setAttribute('aria-pressed', String(notesWanted()));
-    if (on && !notes.length) showNotes();
-    if (!on && notes.length) hideNotes();
+  function syncNotes() {
+    if (!notes.length) showNotes();
   }
 
   // ---------- toolbar ----------
@@ -530,12 +534,10 @@
     bar.setAttribute('role', 'region');
     bar.setAttribute('aria-label', 'Compare versions');
     bar.innerHTML =
-      '<span class="a11y-toolbar__label" id="a11y-toolbar-label">Accessibility</span>' +
-      '<div class="a11y-toolbar__switch" role="group" aria-labelledby="a11y-toolbar-label">' +
+      '<div class="a11y-toolbar__switch" role="group" aria-label="Version">' +
       '<button type="button" data-view="original" aria-pressed="false">Original</button>' +
       '<button type="button" data-view="improved" aria-pressed="false">Improved</button>' +
       '</div>' +
-      '<button type="button" class="a11y-toolbar__notes" aria-pressed="true" hidden>Notes</button>' +
       '<span class="a11y-sr-only" aria-live="polite"></span>';
     document.body.appendChild(bar);
     return bar;
@@ -549,7 +551,7 @@
     if (view === 'original' && improved) disableImproved();
     if (announce) bar.querySelector('[aria-live]').textContent = view === 'improved' ? 'Showing the improved version' : 'Showing the original version';
     saveView(view);
-    syncNotes(bar);
+    syncNotes();
   }
 
   // Keep the toolbar above the audio player's sticky mini player
@@ -574,12 +576,6 @@
     bar.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-view]');
       if (b) setView(bar, b.getAttribute('data-view'), true);
-      if (e.target.closest('.a11y-toolbar__notes')) {
-        var on = !notesWanted();
-        try { localStorage.setItem(NOTES_KEY, on ? 'on' : 'off'); } catch (err) {}
-        syncNotes(bar);
-        bar.querySelector('[aria-live]').textContent = on ? 'Notes shown' : 'Notes hidden';
-      }
     });
     setView(bar, readView(), false);
     avoidStickyPlayer(bar);

@@ -9,7 +9,7 @@
   align-items: center;
   gap: 12px;
   max-width: calc(100vw - 32px);
-  padding: 6px 6px 6px 16px;
+  padding: 6px;
   border-radius: 999px;
   background: #1f2427;
   color: #ffffff;
@@ -17,7 +17,6 @@
   font: 600 14px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   transition: bottom 0.2s ease;
 }
-.a11y-toolbar__label { white-space: nowrap; }
 .a11y-toolbar__switch {
   display: flex;
   padding: 3px;
@@ -43,19 +42,6 @@
   outline: 3px solid #ffd166;
   outline-offset: 2px;
 }
-.a11y-toolbar__notes {
-  min-height: 40px;
-  padding: 0 16px;
-  border: 2px solid #ffe066;
-  border-radius: 999px;
-  background: transparent;
-  color: #ffffff;
-  font: inherit;
-  cursor: pointer;
-}
-.a11y-toolbar__notes[aria-pressed="true"] { background: #ffe066; color: #1f2427; }
-.a11y-toolbar__notes[hidden] { display: none; }
-.a11y-toolbar__notes:focus-visible { outline: 3px solid #ffd166; outline-offset: 2px; }
 .a11y-sr-only {
   position: absolute !important;
   width: 1px;
@@ -66,8 +52,6 @@
 }
 body { padding-bottom: 72px; }
 @media (max-width: 600px) {
-  .a11y-toolbar__label { display: none; }
-  .a11y-toolbar { padding: 6px; }
   .a11y-toolbar__switch button { min-width: 0; }
   /* Lift the "Discuss this page" button above the toolbar (beats the plugin's own body.* rules) */
   html body:not(.a11y-x) .eightyk-chatbot-button-wrapper.eightyk-chatbot-button-wrapper { bottom: 84px !important; }
@@ -147,7 +131,7 @@ html.a11y-improved .swu-final-form .formstack__instance label:not(.fsHiddenField
   text-align: left;
 }
 
-/* ---------- Post-it notes on key improvements (Improved view, toggled from the toolbar) ---------- */
+/* ---------- Post-it notes on key improvements (both views) ---------- */
 .a11y-note {
   box-sizing: border-box;
   width: 240px;
@@ -200,6 +184,12 @@ html.a11y-improved .swu-final-form .formstack__instance label:not(.fsHiddenField
   font-size: 13px;
   font-weight: 700;
 }
+.a11y-note .a11y-note__flow {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(43, 42, 31, 0.35);
+  font-weight: 600;
+}
 .a11y-note .a11y-note__found {
   margin-bottom: 6px;
   font-size: 12px;
@@ -208,7 +198,7 @@ html.a11y-improved .swu-final-form .formstack__instance label:not(.fsHiddenField
   text-transform: uppercase;
   color: #4a4733;
 }
-html.a11y-improved .a11y-note-target { outline: 3px dashed #b8860b !important; outline-offset: 4px !important; }
+.a11y-note-target { outline: 3px dashed #b8860b !important; outline-offset: 4px !important; }
 @media (prefers-reduced-motion: reduce) {
   .a11y-note, .a11y-note--1, .a11y-note--2 { transform: none; }
 }

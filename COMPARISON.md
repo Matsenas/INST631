@@ -5,7 +5,7 @@
 **Flow tested:** 80000hours.org "most pressing world problems" list, then the "Loss of control" profile, then "Speak with us" (apply for 1-on-1 advising).
 **Manual:** VoiceOver on macOS in Zen (Firefox), plus keyboard only.
 **Automated:** axe DevTools for Firefox (axe-core 4.10.3, WCAG 2.1 AA ruleset). It reported 55 issues on the list page and 220 on the Loss of control page.
-**Redesign:** https://matsenas.github.io/INST631/ is a copy of the three pages with a toolbar at the bottom. "Original" shows the pages as they are. "Improved" applies my fixes on top, and "Notes" shows or hides post-it notes on the key improvements.
+**Redesign:** https://matsenas.github.io/INST631/ is a copy of the three pages with a toolbar at the bottom. "Original" shows the pages as they are, and "Improved" applies my fixes on top. Post-it notes in both views point out the key improvements and where the sample flow continues to the next page.
 
 ## Similarities
 
@@ -55,6 +55,7 @@ Loss of control:
 1. **Byline and dates** (automated). Author names and dates go from #8e9092 at 3.2:1 to #5f6264 at 6.14:1. 1.4.3.
 2. **Named audio controls** (manual and automated). The play button reads "Play narration" or "Pause narration", the skip buttons "Skip back 10 seconds" and "Skip forward 10 seconds", and the seek slider "Playback position" with aria-valuetext like "2:15 of 45:00". 4.1.2, 1.3.1.
 3. **Evidence you can hear** (manual). The METR chart gets alt text with its takeaway, and the GPT-4o sycophancy screenshot and the Sleeper Agents figure get transcriptions. 1.1.1.
+4. **Readable call to action** (manual and automated). "Apply to speak with our team", the button that continues the flow to Speak with us, goes from 2.25:1 to 6.02:1 with a darker border. 1.4.3.
 
 Speak with us:
 
