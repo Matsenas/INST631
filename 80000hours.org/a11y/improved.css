@@ -75,6 +75,7 @@ html.a11y-improved figcaption a,
 html.a11y-improved small a {
   text-decoration: underline;
   text-underline-offset: 2px;
+  border-bottom: 0; /* the site's own faint border would sit under the underline as a second line */
 }
 html.a11y-improved .navbar li a,
 html.a11y-improved #sidebar-toc__contents a { text-decoration: none; }
@@ -115,4 +116,13 @@ html.a11y-improved .swu .formstack__instance label:not(.fsHiddenField) > .fsLabe
   margin-bottom: 6px;
   font-size: 15px;
   color: #2b2f31;
+}
+/* The "Speak with our team" form at the bottom sits in a row on a dark photo */
+html.a11y-improved .swu-final-form .formstack__mirror { display: flow-root; } /* contain the floated form so the note stays below it */
+@media (min-width: 600px) { /* the site's own breakpoint for the one-row form */
+  html.a11y-improved .swu-final-form .fsForm .fsSubmit { align-self: end !important; } /* line the button up with the field, not the label */
+}
+html.a11y-improved .swu-final-form .formstack__instance label:not(.fsHiddenField) > .fsLabel:not(.fsHidden) {
+  color: #fff;
+  text-align: left;
 }
