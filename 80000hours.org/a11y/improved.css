@@ -43,6 +43,19 @@
   outline: 3px solid #ffd166;
   outline-offset: 2px;
 }
+.a11y-toolbar__notes {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 2px solid #ffe066;
+  border-radius: 999px;
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+.a11y-toolbar__notes[aria-pressed="true"] { background: #ffe066; color: #1f2427; }
+.a11y-toolbar__notes[hidden] { display: none; }
+.a11y-toolbar__notes:focus-visible { outline: 3px solid #ffd166; outline-offset: 2px; }
 .a11y-sr-only {
   position: absolute !important;
   width: 1px;
@@ -78,7 +91,14 @@ html.a11y-improved small a {
   border-bottom: 0; /* the site's own faint border would sit under the underline as a second line */
 }
 html.a11y-improved .navbar li a,
-html.a11y-improved #sidebar-toc__contents a { text-decoration: none; }
+html.a11y-improved #sidebar-toc__contents a,
+html.a11y-improved #footer li a { text-decoration: none; } /* menus and footer lists are clearly sets of links already */
+
+/* Darker border on the teal buttons so it blends with the #006d7e fill instead of the old bright cyan */
+html.a11y-improved .btn-primary,
+html.a11y-improved .eightyk-chatbot-button {
+  border-color: #00515e !important;
+}
 
 /* Fix 4: visible keyboard focus everywhere */
 html.a11y-improved :focus-visible {
@@ -125,4 +145,73 @@ html.a11y-improved .swu-final-form .formstack__mirror { display: flow-root; } /*
 html.a11y-improved .swu-final-form .formstack__instance label:not(.fsHiddenField) > .fsLabel:not(.fsHidden) {
   color: #fff;
   text-align: left;
+}
+
+/* ---------- Post-it notes on key improvements (Improved view, toggled from the toolbar) ---------- */
+.a11y-note {
+  box-sizing: border-box;
+  width: 240px;
+  padding: 14px 16px 16px;
+  border-radius: 2px;
+  --note-bg: #fff3a6;
+  background: var(--note-bg);
+  color: #2b2a1f;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08), 0 10px 20px rgba(0, 0, 0, 0.16);
+  font: 400 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  text-align: left;
+  transform: rotate(-1.2deg);
+}
+.a11y-note--1 { --note-bg: #ffe0ea; transform: rotate(1deg); }
+.a11y-note--2 { --note-bg: #dff3d8; transform: rotate(-0.6deg); }
+/* Strip of tape across the top */
+.a11y-note::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -10px;
+  width: 72px;
+  height: 20px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+.a11y-note--side { position: absolute; z-index: 900; }
+.a11y-note--inline { position: relative; width: auto; max-width: 420px; margin: 28px auto 28px 0; }
+/* Small pointer towards the element the note describes */
+.a11y-note--side::after {
+  content: "";
+  position: absolute;
+  top: 22px;
+  border: 9px solid transparent;
+}
+.a11y-note--side::after { left: -18px; border-right-color: var(--note-bg); }
+.a11y-note p { margin: 0; padding: 0; font: inherit; color: inherit; }
+.a11y-note .a11y-note__head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font-size: 16px; line-height: 1.3; }
+.a11y-note .a11y-note__num {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #2b2a1f;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+}
+.a11y-note .a11y-note__found {
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #4a4733;
+}
+html.a11y-improved .a11y-note-target { outline: 3px dashed #b8860b !important; outline-offset: 4px !important; }
+@media (prefers-reduced-motion: reduce) {
+  .a11y-note, .a11y-note--1, .a11y-note--2 { transform: none; }
+}
+@media print {
+  .a11y-toolbar, .a11y-note { display: none !important; }
 }

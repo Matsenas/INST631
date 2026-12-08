@@ -103,7 +103,7 @@
     var els = root.querySelectorAll('*');
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
-      if (el.closest('.a11y-toolbar')) continue;
+      if (el.closest('.a11y-toolbar, .a11y-note')) continue;
       var cs = getComputedStyle(el);
       for (var j = 0; j < RECOLOUR.length; j++) {
         var rule = RECOLOUR[j];
@@ -327,6 +327,7 @@
 
   function disableImproved() {
     improved = false;
+    hideNotes();
     clearTimeout(pending);
     observers.forEach(function (mo) { mo.disconnect(); });
     observers = [];
@@ -334,6 +335,181 @@
     timers = [];
     while (undo.length) undo.pop()();
     document.documentElement.classList.remove('a11y-improved');
+  }
+
+
+  // ---------- post-it notes on key improvements (Improved view only) ----------
+
+  var NOTES_KEY = 'a11y-notes';
+  var MANUAL = 'Manual', AUTOMATED = 'Automated', BOTH = 'Manual and automated';
+
+  function pageName() {
+    var path = location.pathname;
+    if (path.indexOf('loss-of-control') > -1) return 'loss-of-control';
+    if (path.indexOf('speak-with-us') > -1) return 'speak-with-us';
+    return 'problem-profiles';
+  }
+
+  function firstMatch(selector, test) {
+    var list = document.querySelectorAll(selector);
+    for (var i = 0; i < list.length; i++) if (!test || test(list[i])) return list[i];
+    return null;
+  }
+
+  var NOTES = {
+    'problem-profiles': [
+      {
+        title: 'Links you can see',
+        found: BOTH,
+        text: 'The brand teal failed contrast: body links 2.82:1, card links 2.59:1, buttons 2.25:1. ' +
+          'It is now #006d7e (6.02:1 on white, 5.52:1 on the grey cards), and links in text are underlined so colour is not the only cue. WCAG 1.4.3, 1.4.1.',
+        target: function () { return firstMatch('main p', function (el) { return el.querySelector('a') && el.textContent.length > 120; }); }
+      },
+      {
+        title: 'One link per card',
+        found: BOTH,
+        text: 'Each card had four links to the same page, including an empty one and an image named "Decorative post preview". ' +
+          'VoiceOver read "Read more" 14 times. Now the extra links are hidden and the action reads "Read more about Loss of control". WCAG 2.4.4, 4.1.2.',
+        target: function () { return document.querySelector('.card'); }
+      },
+      {
+        title: 'FAQ opens by keyboard',
+        found: MANUAL,
+        text: 'VoiceOver announced each question as "selectable text" and Enter or Space did nothing, so the answers were unreachable. ' +
+          'axe did not flag it. The questions are now buttons with aria-expanded and open with Enter or Space. WCAG 2.1.1, 4.1.2.',
+        target: function () { return document.querySelector('.panel-group'); }
+      }
+    ],
+    'loss-of-control': [
+      {
+        title: 'Byline and dates',
+        found: AUTOMATED,
+        text: 'Author names and dates were grey at 3.2:1. They are now #5f6264 at 6.14:1. WCAG 1.4.3.',
+        target: function () { return firstMatch('.entry-meta', function (el) { return el.getClientRects().length > 0; }); }
+      },
+      {
+        title: 'Named audio controls',
+        found: BOTH,
+        text: 'The axe scan found an unnamed play button and an unlabelled seek slider. It passed the skip buttons, but VoiceOver only said "10 button". ' +
+          'They now read "Play narration", "Skip back 10 seconds" and "Playback position, 2:15 of 45:00". WCAG 4.1.2.',
+        target: function () { return document.querySelector('type-3-player'); }
+      },
+      {
+        title: 'Evidence you can hear',
+        found: MANUAL,
+        text: 'The METR chart, the GPT-4o sycophancy screenshot and the Sleeper Agents figure had empty alt text, so a blind reader missed the evidence. ' +
+          'Each now has alt text with its takeaway or a transcription. WCAG 1.1.1.',
+        target: function () {
+          var img = document.querySelector('img[src*="METR-doubling"], img[data-src*="METR-doubling"]');
+          return img && (img.closest('figure, p') || img);
+        }
+      }
+    ],
+    'speak-with-us': [
+      {
+        title: 'Readable call to action',
+        found: BOTH,
+        text: 'White text on the bright teal button was 2.25:1, the lowest in the flow. The button is now #006d7e at 6.02:1 with a darker border. WCAG 1.4.3.',
+        inside: true, // the card sits in a grid, so the note goes inside it rather than next to it
+        target: function () { return document.querySelector('.swu-apply-card'); }
+      }
+    ]
+  };
+
+  var notes = [];
+  var notesTimer = null;
+  var lastWidth = 0;
+
+  function notesWanted() {
+    try { return localStorage.getItem(NOTES_KEY) !== 'off'; } catch (e) { return true; }
+  }
+
+  function buildNote(def, index) {
+    var note = document.createElement('div');
+    note.className = 'a11y-note a11y-note--' + (index % 3);
+    note.setAttribute('role', 'note');
+    note.setAttribute('aria-label', 'Improvement ' + (index + 1) + ': ' + def.title);
+    note.innerHTML =
+      '<p class="a11y-note__head"><span class="a11y-note__num" aria-hidden="true">' + (index + 1) + '</span>' +
+      '<strong></strong></p><p class="a11y-note__found"></p><p class="a11y-note__text"></p>';
+    note.querySelector('strong').textContent = def.title;
+    note.querySelector('.a11y-note__found').textContent = 'Found by: ' + def.found;
+    note.querySelector('.a11y-note__text').textContent = def.text;
+    return note;
+  }
+
+  function placeNotes(force) {
+    if (!notes.length) return;
+    var width = document.documentElement.clientWidth;
+    var relayout = force || width !== lastWidth;
+    lastWidth = width;
+    if (relayout) notes.forEach(function (n) { n.el.remove(); n.mode = null; n.moves = 0; });
+    var docW = width, used = [];
+    notes.forEach(function (n) {
+      var target = n.def.target();
+      if (!target || !target.getClientRects().length) { n.el.remove(); n.mode = null; return; }
+      var r = target.getBoundingClientRect();
+      var gap = 16, edge = 8, minW = 190, maxW = 260, top = r.top + window.scrollY;
+      // Only the right margin: on the left the article pages have a sticky table of contents
+      var right = docW - r.right - gap - edge;
+      var side = null, left = 0, W = 0;
+      if (right >= minW) { side = 'right'; W = Math.min(maxW, right); left = r.right + gap; }
+      // Settle after two moves so a layout that reacts to the note cannot make it flip back and forth
+      if (n.mode && n.moves >= 2) side = n.mode === 'side' ? 'right' : null;
+      if (side && !W) { W = minW; left = Math.max(edge, docW - edge - W); }
+      if (!side) {
+        if (n.mode === 'inline') return;
+        // Not enough margin: put the note in the page flow, just before the element it describes
+        if (n.def.inside) target.insertBefore(n.el, target.firstChild);
+        else target.parentNode.insertBefore(n.el, target);
+        n.moves = (n.moves || 0) + 1;
+        n.el.classList.add('a11y-note--inline');
+        n.el.classList.remove('a11y-note--side');
+        n.el.style.left = n.el.style.top = n.el.style.width = '';
+        n.mode = 'inline';
+        return;
+      }
+      // A note that started in the page flow moves out once the layout leaves room beside it
+      if (n.mode !== 'side') { document.body.appendChild(n.el); n.moves = (n.moves || 0) + 1; }
+      n.el.classList.add('a11y-note--side');
+      n.el.classList.remove('a11y-note--inline');
+      // Keep notes on the same side from overlapping
+      used.forEach(function (b) { if (top < b.bottom + 12 && top + 40 > b.top) top = b.bottom + 12; });
+      n.el.style.width = Math.floor(W) + 'px';
+      n.el.style.left = Math.round(left) + 'px';
+      n.el.style.top = Math.round(top) + 'px';
+      n.mode = 'side';
+      used.push({ top: top, bottom: top + n.el.offsetHeight });
+    });
+  }
+
+  function showNotes() {
+    hideNotes();
+    (NOTES[pageName()] || []).forEach(function (def, i) {
+      var n = { def: def, el: buildNote(def, i), mode: null };
+      n.el.addEventListener('mouseenter', function () { var t = def.target(); if (t) t.classList.add('a11y-note-target'); });
+      n.el.addEventListener('mouseleave', function () { var t = def.target(); if (t) t.classList.remove('a11y-note-target'); });
+      notes.push(n);
+    });
+    placeNotes(true);
+    // Lazy images, the audio player and the form change the layout after load
+    notesTimer = setInterval(function () { placeNotes(false); }, 800);
+  }
+
+  function hideNotes() {
+    clearInterval(notesTimer);
+    notes.forEach(function (n) { n.el.remove(); });
+    document.querySelectorAll('.a11y-note-target').forEach(function (t) { t.classList.remove('a11y-note-target'); });
+    notes = [];
+  }
+
+  function syncNotes(bar) {
+    var on = improved && notesWanted();
+    var btn = bar.querySelector('.a11y-toolbar__notes');
+    btn.hidden = !improved;
+    btn.setAttribute('aria-pressed', String(notesWanted()));
+    if (on && !notes.length) showNotes();
+    if (!on && notes.length) hideNotes();
   }
 
   // ---------- toolbar ----------
@@ -359,6 +535,7 @@
       '<button type="button" data-view="original" aria-pressed="false">Original</button>' +
       '<button type="button" data-view="improved" aria-pressed="false">Improved</button>' +
       '</div>' +
+      '<button type="button" class="a11y-toolbar__notes" aria-pressed="true" hidden>Notes</button>' +
       '<span class="a11y-sr-only" aria-live="polite"></span>';
     document.body.appendChild(bar);
     return bar;
@@ -372,6 +549,7 @@
     if (view === 'original' && improved) disableImproved();
     if (announce) bar.querySelector('[aria-live]').textContent = view === 'improved' ? 'Showing the improved version' : 'Showing the original version';
     saveView(view);
+    syncNotes(bar);
   }
 
   // Keep the toolbar above the audio player's sticky mini player
@@ -396,6 +574,12 @@
     bar.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-view]');
       if (b) setView(bar, b.getAttribute('data-view'), true);
+      if (e.target.closest('.a11y-toolbar__notes')) {
+        var on = !notesWanted();
+        try { localStorage.setItem(NOTES_KEY, on ? 'on' : 'off'); } catch (err) {}
+        syncNotes(bar);
+        bar.querySelector('[aria-live]').textContent = on ? 'Notes shown' : 'Notes hidden';
+      }
     });
     setView(bar, readView(), false);
     avoidStickyPlayer(bar);
