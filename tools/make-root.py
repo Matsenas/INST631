@@ -2,13 +2,13 @@
 
 The copy keeps every asset path working through a <base> tag. A small script keeps
 links back to the problem profiles page (and in-page anchors) on the root URL.
-Run from the repo root after changing 80000hours-original/80000hours.org/problem-profiles/index.html.
+Run from the repo root after changing 80000hours.org/problem-profiles/index.html.
 """
 import pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SRC = ROOT / "80000hours-original/80000hours.org/problem-profiles/index.html"
-BASE = "80000hours-original/80000hours.org/problem-profiles/"
+SRC = ROOT / "80000hours.org/problem-profiles/index.html"
+BASE = "80000hours.org/problem-profiles/"
 
 STAY_ON_ROOT = """<script data-cfasync="false" id="root-links">
 (function () {
