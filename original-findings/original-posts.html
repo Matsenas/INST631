@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Andrius's original Mission 2 posts (copied from ELMS, read-only)</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem}img{max-width:100%;border:1px solid #ccc}</style>
+</head>
+<body>
+<h1>Mission 2: Manual Accessibility Testing</h1>
+<p>ELMS assignment 7690102, discussion topic 6077211, entry 19737488, posted 2026-11-18. Images are the local copies in this folder.</p>
+<hr>
+<p>I picked 80 000 hours' page about world's most pressing problems (<a href="https://80000hours.org/problem-profiles/">https://80000hours.org/problem-profiles/</a>) as the starting point.</p>
+<p><img src="manual-01-problem-profiles.png" alt="Screenshot 2026-11-17 at 23.43.52.png"></p>
+<p>The flow continues to "Loss of control" profile page from under the "Our list of the most pressing world problems" section card list (<a href="https://80000hours.org/problem-profiles/loss-of-control/">https://80000hours.org/problem-profiles/loss-of-control/)</a>.&nbsp;</p>
+<p><img src="manual-02-loss-of-control.png" alt="Screenshot 2026-11-17 at 23.49.51.png"></p>
+<p>From there the user wants to advise 1:1 with the NGO so they find a button to route them to the contact page (<a href="https://80000hours.org/speak-with-us/?int_campaign=problem-profile">https://80000hours.org/speak-with-us/?int_campaign=problem-profile).</a></p>
+<p><img src="manual-03-speak-with-us-a.png" alt="Screenshot 2026-11-17 at 23.49.07.png"></p>
+<p><img src="manual-04-speak-with-us-b.png" alt="Screenshot 2026-11-17 at 23.50.44.png"></p>
+<p>WCAG Violations:</p>
+<p>1.&nbsp;Colour contrast fails in links and buttons</p>
+<p>The brand's teal colour doesn't meet AA contrast minimums. This means low-vision users (permanent or situational - glaring screen) can miss links in text and have trouble reading main call-to-action buttons. Recommendation: darken the teal for link text (on white background) and button background.</p>
+<p><img src="manual-05-contrast-a.png" alt="image.png"></p>
+<p><img src="manual-06-contrast-b.png" alt="image.png"></p>
+<p>2. Image links named identically</p>
+<p>On the landing page, each of the 14 problem cards and the "Read next" card wraps its image in its own link to the profile. For screen reader, when an image is a link's only content, its alt text becomes the link's name, so it has to describe the destination. Otherwise it's meaningless for the user.</p>
+<p>3. "Read more"&nbsp; named identically</p>
+<p>Similarly on the landing page, all the "Read more" links lack information on where they redirect. The buttons are "&lt;a&gt;" elements without a "aria-label" in it. Recommendation: keep one link per card with description (aria-label) including where it leads so that "Read more" would become "Read more about Loss of control".</p>
+<p>4. FAQ accordion cannot be opened by keyboard</p>
+<p>On landing page, the FAQ accordion does remark "selectable" text however it is not interactable via Enter or Space key like other buttons are. The "show" button does not have "role=button" or "aria-expanded" defined. This means users navigating with screen readers cannot open any answer including "I'm finding applying to be intimidating", right before the application which is our flow's target. Suggestion is to make each "show" a &lt;button aria-expanded="false" aria-controls="..."&gt; and flip aria-expanded when it opens.</p>
+<p><img src="manual-07-faq-accordion.png" alt="Screenshot 2026-11-18 at 00.11.32.png"></p>
+<p>5. Missing alt descriptions in multiple occasions.</p>
+<p>Example from Loss of control page:</p>
+<p>- The METR task-length doubling graph<br>- The GPT-4o sycophancy screenshot<br>- The Anthropic "Sleeper Agents" figure</p>
+<p><img src="manual-08-missing-alt.png" alt="Screenshot 2026-11-17 at 23.54.14.png"></p>
+<p>Usability challenge is for a blind user who'd miss the evidence section of the blog post. Recommendation to fix: add descriptive alt text stating the graph's takeaways or screenshot's transcription.</p>
+<p>Used: VoiceOver on Mac, Zen browser (Firefox).</p>
+
+<hr>
+<h1>Mission 2: Automated Accessibility Testing</h1>
+<p>ELMS assignment 7690097, discussion topic 6077206, entry 19772492, posted 2026-12-02 (edited 05:07 UTC).</p>
+<hr>
+<p>Tool used: <a href="https://addons.mozilla.org/en-US/firefox/addon/axe-devtools/">axe DevTools® - Web Accessibility Testing – Get this Extension for 🦊 Firefox (en-US)</a></p>
+<p>Violations:<br>1. Text color contrast<br>2. Link elements with empty or whitespace content<br>3. Audio player with unnamed controls<br><br><strong>1. Text color contrast</strong></p>
+<p>Occurred basically on every page in the flow. Here's a screenshot from <a href="https://80000hours.org/problem-profiles/">What are the most pressing world problems? | 80,000 Hours</a>:<br><img src="automated-01-contrast.png" alt="Screenshot 2026-12-01 at 23.46.34.png"></p>
+<p>This fails WCAG 1.4.3 Contrast (Minimum), Level AA, which requires 4.5:1 for normal-size text. Body links are 2.82:1, links on the grey cards are 2.59:1, and the primary buttons are 2.25:1. Author names and dates are 3.2:1.</p>
+<p>I agree with the tool's finding, I highlighted it in the manual assessment. Though the tool found more contrast violations than I did.</p>
+<p>People with low vision or temporarily reduced vision (phone screen glare on a sunny day) can miss crucial buttons like "read more" and "speak to an advisor". Those buttons are core part of my chosen user flow.</p>
+<p>To improve, Darken the brand teal to about <code>#00788a</code> to get 5.18:1 on white and 4.75:1 on the <code>#f5f5f5</code> cards, and white text on an <code>#00788a</code> button is also the same 5.18:1. The current bright teal should stay only for decorative illustrations.</p>
+<p><strong>2. Link elements with empty or whitespace content</strong></p>
+<p><img src="automated-02-empty-links.png" alt="Screenshot 2026-12-01 at 23.53.06.png"></p>
+<p>As seen, on the landing page there are &lt;a&gt; tags with just a space character as content, which is poor pattern for screenreaders.</p>
+<p>I agree with the finding. The empty link isn't positioned over the card, so it's not even a clickable overlay. It looks like a leftover from the page template. Keyboard can still tab to it. Furthermore, each card has four links to the same page. Axe passes the image link because "Decorative post preview" is non-empty even though it says nothing about where the link goes. So the problem is even more widespread than the tool detects.</p>
+<p>Impact on usability: Screenreaders still dictate empty links out and keyboard users need to tab 4 times to continue from card. To fix, implement one real link per card with content. Delete unnecessary alt tags.</p>
+<p><strong>3. Audio player with unnamed controls</strong></p>
+<p><img src="automated-03-audio-player.png" alt="Screenshot 2026-12-01 at 23.58.58.png"></p>
+<p>The "Listen to this page" player in the Loss of Control blog page has a play button with no name and its seek slider has no label. Both fail WCAG 4.1.2 Name, Role, Value. The slider also relates to 1.3.1 Info and Relationships.</p>
+<p>I agree with the finding and again, it seems the problem is larger than what Axe detects. The skip buttons pass because their content say "10", but that doesn't meaningfully describe what the button does.</p>
+<p>This is a critical usability issue as an audio player is the most useful feature for blind and low vision users. The screenreader reads the controls as "button", "10 button" and "slider", so this doesn't tell the users what starts playback or where they are in the audio.</p>
+<p>Fix: the component seems to be a third party plugin rather than a custom built solutions, so feedback should be sent to the vendor. They should add aria-label for playback button that switches between "Play" and "Pause" depending on the state. The forward buttons should read "Skip back 10 seconds" or "forward", instead of just "10". The slider should get an aria-label of "Playback position" and an aria-valuetext reflecting the timeline e.g. "2:15 of 45:00".&nbsp;</p>
+</body>
+</html>

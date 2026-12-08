@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Speak with us | Pressing Problems (redesign concept)</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header>
+    <div class="concept-banner">
+      <div class="container">
+        <p>Screen 3 of 3. Accessibility redesign concept for INST631, modelled on 80000hours.org. Not affiliated.</p>
+        <button type="button" class="anno-toggle" aria-pressed="true"><span class="switch" aria-hidden="true"></span>Show annotations <span class="state" aria-hidden="true">(on)</span></button>
+      </div>
+    </div>
+    <div class="site-header">
+      <div class="container">
+        <a class="wordmark" href="index.html" data-anno="3"><span class="wm-top">Pressing Problems</span><span class="wm-bottom">Redesign concept</span><span class="visually-hidden">, home</span></a>
+        <button type="button" class="menu-button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+        <nav id="primary-nav" class="primary-nav" aria-label="Main">
+          <ul data-anno="4">
+          <li><a href="#">Career guide</a></li>
+          <li><a href="#">AI careers</a></li>
+          <li><a href="#">Podcast</a></li>
+          <li><a href="#">Job board</a></li>
+          <li><a href="index.html">Problems</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">AI advisor</a></li>
+          <li><a href="speak-with-us.html" aria-current="page">1-on-1 advice</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb" data-anno="3">
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="loss-of-control.html">Loss of control</a></li>
+          <li><span aria-current="page">Speak with us</span></li>
+        </ol>
+      </nav>
+    </div>
+    <section class="page-hero" aria-labelledby="page-title" data-anno="6">
+      <div class="container">
+        <p class="eyebrow">Personalised career advice</p>
+        <h1 id="page-title">Get free, personalised advice on your highest-impact career</h1>
+        <p class="lead">Get guidance right now in your browser, or apply for a call with a human advisor.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="option-grid" data-anno="5">
+        <section class="option-card" aria-labelledby="ai-title">
+          <svg class="icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="4" y="8" width="40" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 34l-4 8 10-8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="21" r="2.5" fill="currentColor"/><circle cx="24" cy="21" r="2.5" fill="currentColor"/><circle cx="32" cy="21" r="2.5" fill="currentColor"/></svg>
+          <p class="eyebrow">Available now, free</p>
+          <h2 id="ai-title">Get AI advice</h2>
+          <p>Start a conversation in a minute. Our AI advisor draws on a decade of our research and can help with anything from choosing a problem to picking an internship.</p>
+          <ul class="check-list">
+            <li>Instant, with no application</li>
+            <li>Available any time</li>
+            <li>Job suggestions from our job board</li>
+          </ul>
+          <a class="btn btn-secondary push" href="#">Create an account and start chatting</a>
+        </section>
+
+        <section class="option-card" aria-labelledby="human-title">
+          <svg class="icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 4v40M24 10h14l5 5-5 5H24M24 24H10l-5 5 5 5h14" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
+          <p class="eyebrow">After applying, free</p>
+          <h2 id="human-title">Speak to our human advisors</h2>
+          <p>Apply for a free one-on-one call. Advisors help you review your options, introduce you to people in your field and suggest concrete next steps.</p>
+          <ul class="check-list">
+            <li>A free, one-off call with an advisor</li>
+            <li>Selective: we cannot speak to everyone who applies</li>
+            <li>Introductions to specialists and resources</li>
+          </ul>
+
+          <div id="apply-status" class="form-status" role="status" tabindex="-1" data-anno="15"></div>
+          <form class="apply-form" action="#" novalidate data-apply-form aria-labelledby="human-title">
+            <p class="hint" style="margin:0" data-anno="16"><strong>Step 1 of 2, about 10 minutes in total.</strong> We will email you a link to the rest of the form.</p>
+            <div class="field" data-anno="7">
+              <label for="apply-email">Email address</label>
+              <p class="hint" id="apply-email-hint" data-anno="2">We only use this to send your application link.</p>
+              <input id="apply-email" name="email" type="email" autocomplete="email" required aria-describedby="apply-email-hint">
+              <p class="field-error" id="apply-email-error" hidden><span></span></p>
+            </div>
+            <div class="field">
+              <label for="apply-topic">Problem you would like to discuss</label>
+              <p class="hint" id="apply-topic-hint">Pre-selected from the article you just read. You can change it.</p>
+              <select id="apply-topic" name="topic" aria-describedby="apply-topic-hint">
+                <option value="loss-of-control" selected>Loss of control</option>
+                <option>Extreme power concentration</option>
+                <option>Engineered pandemics</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <button class="btn" type="submit" data-anno="1">Apply for 1-on-1 advising</button>
+          </form>
+        </section>
+      </div>
+
+      <section aria-labelledby="how-title" class="narrow" style="max-width:none">
+        <h2 id="how-title" style="margin-top:0.5rem">How it works</h2>
+        <ol class="steps">
+          <li><h3>Apply</h3><p>Tell us about yourself. It takes about 10 minutes.</p></li>
+          <li><h3>Prepare</h3><p>If we can help, you pick an advisor and a time.</p></li>
+          <li><h3>Have a call</h3><p>A one-on-one video call about your plans.</p></li>
+          <li><h3>Stay in touch</h3><p>We follow up with introductions and opportunities.</p></li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="faq3-title" class="narrow" style="padding-bottom:2.5rem">
+        <h2 id="faq3-title">FAQ</h2>
+        <div class="faq">
+        <div class="faq-item" data-anno="10">
+          <h3><button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq3-a1" id="faq3-q1">
+            <span>I'm finding applying to be intimidating</span><span class="faq-state" aria-hidden="true"><span class="faq-state-text">Show</span><span class="chev" aria-hidden="true">&#9662;</span></span>
+          </button></h3>
+          <div class="faq-panel" id="faq3-a1" role="region" aria-labelledby="faq3-q1" hidden>
+            <p>That is very common. The form takes about 10 minutes, there are no right answers, and a short, honest application is fine. If we cannot offer a call, we will still send you resources.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <h3><button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq3-a2" id="faq3-q2">
+            <span>Is advising really free?</span><span class="faq-state" aria-hidden="true"><span class="faq-state-text">Show</span><span class="chev" aria-hidden="true">&#9662;</span></span>
+          </button></h3>
+          <div class="faq-panel" id="faq3-a2" role="region" aria-labelledby="faq3-q2" hidden>
+            <p>Yes. Advising is free because our work is funded by donations.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <h3><button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq3-a3" id="faq3-q3">
+            <span>Who is advising for?</span><span class="faq-state" aria-hidden="true"><span class="faq-state-text">Show</span><span class="chev" aria-hidden="true">&#9662;</span></span>
+          </button></h3>
+          <div class="faq-panel" id="faq3-a3" role="region" aria-labelledby="faq3-q3" hidden>
+            <p>People who want to use their career to help solve pressing problems, especially risks from AI, at any career stage.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <h3><button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq3-a4" id="faq3-q4">
+            <span>What happens if I'm not offered a call?</span><span class="faq-state" aria-hidden="true"><span class="faq-state-text">Show</span><span class="chev" aria-hidden="true">&#9662;</span></span>
+          </button></h3>
+          <div class="faq-panel" id="faq3-a4" role="region" aria-labelledby="faq3-q4" hidden>
+            <p>We will email you with tailored reading, our AI advisor and our job board. You are welcome to apply again later.</p>
+          </div>
+        </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="newsletter" aria-labelledby="nl-title-p3">
+      <div class="container narrow">
+        <h2 id="nl-title-p3" style="margin-top:0">Join our newsletter</h2>
+        <p>Get new research and job opportunities by email, about once a week. Unsubscribe any time.</p>
+        <form class="inline-form" action="#" onsubmit="event.preventDefault(); this.querySelector('[role=status]').textContent='Mock only: nothing was sent.';">
+          <div class="field" data-anno="7">
+            <label for="nl-email-p3">Email address</label>
+            <input id="nl-email-p3" name="email" type="email" autocomplete="email" required>
+          </div>
+          <button class="btn" type="submit">Subscribe to the newsletter</button>
+          <p role="status" class="hint" style="flex-basis:100%;margin:0"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="index.html">World problems</a></li>
+          <li><a href="#">Career guide</a></li>
+          <li><a href="speak-with-us.html">Get 1-on-1 advice</a></li>
+          <li><a href="#">Accessibility statement</a></li>
+        </ul>
+      </nav>
+      <p style="margin:1rem 0 0">Redesign concept by Andrius Matsenas for INST631, University of Maryland, December 2026. Placeholder content paraphrased from 80000hours.org.</p>
+    </div>
+  </footer>
+
+  <aside class="anno-panel" aria-labelledby="anno-title" tabindex="0">
+    <h2 id="anno-title">Redesign annotations</h2>
+    <p class="anno-intro">Screen 3 of 3: Apply for 1-on-1 advice. Purple numbered markers on the page match this list. Markers 1 to 7 are shared by all screens.</p>
+    <ol class="anno-list">
+      <li id="anno-1">
+        <h3><span class="num" aria-hidden="true">1</span><span><span class="visually-hidden">Annotation 1: </span>Darker brand teal for links and buttons</span></h3>
+        <dl>
+          <dt>Change</dt><dd>The bright brand teal is replaced by #00788a for text links, buttons and small labels. The bright teal stays only in decorative art.</dd>
+          <dt>Why</dt><dd>Low-vision users, and anyone reading in screen glare, could miss in-text links and the main calls to action (Read more, Apply). New ratios: 5.18:1 on white, 4.75:1 on the #f5f5f5 cards, white button text 5.18:1.</dd>
+          <dt>WCAG</dt><dd>1.4.3 Contrast (Minimum), AA; 1.4.11 Non-text Contrast, AA</dd>
+          <dt>Addresses</dt><dd>Manual finding 1 (contrast of links and buttons); Automated finding 1 (body links 2.82:1, card links 2.59:1, buttons 2.25:1)</dd>
+        </dl><p class="global-note">Applies to all three screens.</p>
+      </li>
+      <li id="anno-2">
+        <h3><span class="num" aria-hidden="true">2</span><span><span class="visually-hidden">Annotation 2: </span>Darker secondary text</span></h3>
+        <dl>
+          <dt>Change</dt><dd>Author names, dates, hints and time codes use #4f5b62 instead of light grey.</dd>
+          <dt>Why</dt><dd>Metadata at 3.2:1 was hard to read. The new grey is 7.0:1 on white and 6.4:1 on grey cards.</dd>
+          <dt>WCAG</dt><dd>1.4.3 Contrast (Minimum), AA</dd>
+          <dt>Addresses</dt><dd>Automated finding 1 (author names and dates at 3.2:1)</dd>
+        </dl><p class="global-note">Applies to all three screens.</p>
+      </li>
+      <li id="anno-3">
+        <h3><span class="num" aria-hidden="true">3</span><span><span class="visually-hidden">Annotation 3: </span>Skip link, landmarks and a clean heading outline</span></h3>
+        <dl>
+          <dt>Change</dt><dd>&quot;Skip to main content&quot; is the first Tab stop. Header, navigation, main and footer are real landmarks with labels. Each screen has one h1 and headings in order, plus a breadcrumb.</dd>
+          <dt>Why</dt><dd>VoiceOver users move by headings and landmarks (rotor). Keyboard users no longer tab through the whole menu on every page.</dd>
+          <dt>WCAG</dt><dd>2.4.1 Bypass Blocks, A; 1.3.1 Info and Relationships, A; 2.4.6 Headings and Labels, AA</dd>
+          <dt>Addresses</dt><dd>Redesign addition, supports the VoiceOver navigation used in the manual test</dd>
+        </dl><p class="global-note">Applies to all three screens.</p>
+      </li>
+      <li id="anno-4">
+        <h3><span class="num" aria-hidden="true">4</span><span><span class="visually-hidden">Annotation 4: </span>Visible focus everywhere</span></h3>
+        <dl>
+          <dt>Change</dt><dd>Every interactive element shows a 3px dark ring with a white halo. On cards the ring wraps the whole card.</dd>
+          <dt>Why</dt><dd>Keyboard users always know where they are, on white, grey, teal and dark backgrounds.</dd>
+          <dt>WCAG</dt><dd>2.4.7 Focus Visible, AA; 2.4.13 Focus Appearance, AAA</dd>
+          <dt>Addresses</dt><dd>Redesign addition from the keyboard pass of manual testing</dd>
+        </dl><p class="global-note">Applies to all three screens.</p>
+      </li>
+      <li id="anno-5">
+        <h3><span class="num" aria-hidden="true">5</span><span><span class="visually-hidden">Annotation 5: </span>Reflow at 320px and larger targets</span></h3>
+        <dl>
+          <dt>Change</dt><dd>Layouts collapse to one column with no sideways scrolling. The menu becomes a Menu button with aria-expanded. Buttons, links in lists and form fields are at least 44px tall.</dd>
+          <dt>Why</dt><dd>People who zoom to 400% or use a phone can still read and tap everything without precision.</dd>
+          <dt>WCAG</dt><dd>1.4.10 Reflow, AA; 1.4.4 Resize Text, AA; 2.5.8 Target Size (Minimum), AA</dd>
+          <dt>Addresses</dt><dd>Redesign addition</dd>
+        </dl><p class="global-note">Applies to all three screens.</p>
+      </li>
+      <li id="anno-6">
+        <h3><span class="num" aria-hidden="true">6</span><span><span class="visually-hidden">Annotation 6: </span>Respect reduced motion, no autoplay</span></h3>
+        <dl>
+          <dt>Change</dt><dd>Smooth scrolling, hover and accordion animations switch off when the system asks for reduced motion. Audio never starts on its own.</dd>
+          <dt>Why</dt><dd>Motion can trigger nausea or distraction, and autoplaying audio talks over screen readers.</dd>
+          <dt>WCAG</dt><dd>2.3.3 Animation from Interactions, AAA; 1.4.2 Audio Control, A</dd>
+          <dt>Addresses</dt><dd>Redesign addition</dd>
+        </dl><p class="global-note">Applies to all three screens.</p>
+      </li>
+      <li id="anno-7">
+        <h3><span class="num" aria-hidden="true">7</span><span><span class="visually-hidden">Annotation 7: </span>Visible labels on email fields</span></h3>
+        <dl>
+          <dt>Change</dt><dd>Newsletter and application email fields have a visible &quot;Email address&quot; label, a hint, and autocomplete=&quot;email&quot; instead of placeholder text only.</dd>
+          <dt>Why</dt><dd>Placeholder text disappears while typing and is not a reliable accessible name. Autocomplete saves typing for people with motor or memory impairments.</dd>
+          <dt>WCAG</dt><dd>1.3.1 Info and Relationships, A; 3.3.2 Labels or Instructions, A; 1.3.5 Identify Input Purpose, AA</dd>
+          <dt>Addresses</dt><dd>Redesign addition, noticed while rebuilding the advising page (placeholder-only email field)</dd>
+        </dl><p class="global-note">Applies to all three screens.</p>
+      </li>
+      <li id="anno-10">
+        <h3><span class="num" aria-hidden="true">10</span><span><span class="visually-hidden">Annotation 10: </span>FAQ accordion that works with a keyboard</span></h3>
+        <dl>
+          <dt>Change</dt><dd>Each question is a real &lt;button&gt; inside its heading, with aria-expanded flipping between false and true and aria-controls pointing to the answer. Enter and Space both work, and the visible text switches between Show and Hide.</dd>
+          <dt>Why</dt><dd>VoiceOver used to announce &quot;selectable text, inside a heading level 3&quot;, so keyboard and screen reader users could not open any answer, including the one about applying feeling intimidating.</dd>
+          <dt>WCAG</dt><dd>2.1.1 Keyboard, A; 4.1.2 Name, Role, Value, A; 1.3.1 Info and Relationships, A</dd>
+          <dt>Addresses</dt><dd>Manual finding 4 (FAQ accordion cannot be opened by keyboard)</dd>
+        </dl>
+      </li>
+      <li id="anno-15">
+        <h3><span class="num" aria-hidden="true">15</span><span><span class="visually-hidden">Annotation 15: </span>Clear error and success messages</span></h3>
+        <dl>
+          <dt>Change</dt><dd>Submitting an empty or malformed email shows a message above the form and under the field, with an icon and text, a thicker red border and aria-invalid. The message is tied to the field with aria-describedby and focus returns to the field. Success is announced with role=&quot;status&quot;.</dd>
+          <dt>Why</dt><dd>Everyone learns what went wrong and how to fix it, without relying on colour, and screen reader users hear the result.</dd>
+          <dt>WCAG</dt><dd>3.3.1 Error Identification, A; 3.3.3 Error Suggestion, AA; 4.1.3 Status Messages, AA; 1.4.1 Use of Color, A</dd>
+          <dt>Addresses</dt><dd>Redesign addition</dd>
+        </dl>
+      </li>
+      <li id="anno-16">
+        <h3><span class="num" aria-hidden="true">16</span><span><span class="visually-hidden">Annotation 16: </span>Set expectations before the form</span></h3>
+        <dl>
+          <dt>Change</dt><dd>The time needed (about 10 minutes, 2 steps) is stated up front, and the topic from the Loss of control page is carried over into a labelled dropdown. Icons are hidden from screen readers and the card labels are plain text.</dd>
+          <dt>Why</dt><dd>Lowers the effort and anxiety of applying, which the FAQ admits people feel, and keeps context for people with cognitive disabilities.</dd>
+          <dt>WCAG</dt><dd>3.3.2 Labels or Instructions, A; 1.1.1 Non-text Content, A</dd>
+          <dt>Addresses</dt><dd>Redesign addition, supports the goal of the flow (applying for 1-on-1 advice)</dd>
+        </dl>
+      </li>
+    </ol>
+  </aside>
+  <script src="assets/app.js"></script>
+</body>
+</html>

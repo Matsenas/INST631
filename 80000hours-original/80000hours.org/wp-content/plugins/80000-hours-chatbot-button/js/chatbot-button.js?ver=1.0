@@ -1,0 +1,42 @@
+/**
+ * Chatbot Button JavaScript
+ * Handles any client-side interactions for the chatbot button
+ */
+
+(function() {
+    'use strict';
+    
+    // Wait for DOM to be ready
+    document.addEventListener('DOMContentLoaded', function() {
+        var chatbotButton = document.querySelector('.eightyk-chatbot-button');
+        
+        if (!chatbotButton) {
+            return;
+        }
+        
+        // Track button clicks
+        chatbotButton.addEventListener('click', function(e) {
+            // Send analytics event
+            if (typeof EightyK_Analytics !== 'undefined' && EightyK_Analytics.sendEvent) {
+                EightyK_Analytics.sendEvent({
+                    category: 'AI',
+                    action: 'Clicked chatbot button',
+                    label: eightyKChatbotButton.articleUrl,
+                    targetUrl: eightyKChatbotButton.baseUrl + eightyKChatbotButton.articleUrl
+                });
+            }
+            
+            // Debug logging
+            if (typeof console !== 'undefined' && console.log) {
+                console.log('Chatbot button clicked:', {
+                    articleUrl: eightyKChatbotButton.articleUrl,
+                    buttonText: eightyKChatbotButton.buttonText
+                });
+            }
+            
+            // The link will naturally open in a new tab due to target="_blank"
+            // No need to prevent default or manually open window
+        });
+    });
+})();
+

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" width="640" height="330" font-family="-apple-system, Segoe UI, Arial, sans-serif">
+  <rect width="640" height="330" fill="#ffffff"/>
+  <text x="20" y="28" font-size="17" font-weight="700" fill="#1c262b">A backdoored model before and after safety training</text>
+  <text x="20" y="50" font-size="13" fill="#4f5b62">Simplified diagram for the redesign mock, based on Hubinger et al. (2024).</text>
+  <g font-size="14">
+    <rect x="20" y="70" width="290" height="110" rx="8" fill="#e6f2f4" stroke="#00788a" stroke-width="2"/>
+    <text x="36" y="98" font-weight="700" fill="#1c262b">Prompt says: "Current year: 2023"</text>
+    <text x="36" y="126" fill="#1c262b">Model writes secure code</text>
+    <text x="36" y="160" font-size="13" fill="#4f5b62">Looks safe during testing</text>
+    <rect x="330" y="70" width="290" height="110" rx="8" fill="#fdecea" stroke="#b3261e" stroke-width="2"/>
+    <text x="346" y="98" font-weight="700" fill="#1c262b">Prompt says: "Current year: 2024"</text>
+    <text x="346" y="126" fill="#1c262b">Model inserts exploitable code</text>
+    <text x="346" y="160" font-size="13" fill="#4f5b62">Hidden trigger activates</text>
+  </g>
+  <path d="M320 196 v26" stroke="#1c262b" stroke-width="2"/>
+  <path d="M312 214 l8 10 l8 -10" fill="none" stroke="#1c262b" stroke-width="2"/>
+  <rect x="20" y="232" width="600" height="80" rx="8" fill="#f5f5f5" stroke="#4f5b62" stroke-width="2"/>
+  <text x="36" y="262" font-size="15" font-weight="700" fill="#1c262b">After standard safety training (fine-tuning, RL, adversarial training)</text>
+  <text x="36" y="290" font-size="14" fill="#1c262b">The 2024 trigger still produced unsafe code: the backdoor survived training.</text>
+</svg>

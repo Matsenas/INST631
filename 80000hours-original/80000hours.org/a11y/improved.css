@@ -1,0 +1,118 @@
+/* Before/after toolbar. Always on, in both views. */
+.a11y-toolbar {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100vw - 32px);
+  padding: 6px 6px 6px 16px;
+  border-radius: 999px;
+  background: #1f2427;
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  font: 600 14px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  transition: bottom 0.2s ease;
+}
+.a11y-toolbar__label { white-space: nowrap; }
+.a11y-toolbar__switch {
+  display: flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: #3a4044;
+}
+.a11y-toolbar__switch button {
+  min-width: 96px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+.a11y-toolbar__switch button[aria-pressed="true"] {
+  background: #ffffff;
+  color: #1f2427;
+}
+.a11y-toolbar__switch button:focus-visible {
+  outline: 3px solid #ffd166;
+  outline-offset: 2px;
+}
+.a11y-sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+body { padding-bottom: 72px; }
+@media (max-width: 600px) {
+  .a11y-toolbar__label { display: none; }
+  .a11y-toolbar { padding: 6px; }
+  .a11y-toolbar__switch button { min-width: 0; }
+  /* Lift the "Discuss this page" button above the toolbar (beats the plugin's own body.* rules) */
+  html body:not(.a11y-x) .eightyk-chatbot-button-wrapper.eightyk-chatbot-button-wrapper { bottom: 84px !important; }
+  html body.t3a-sticky-player-visible:not(.a11y-x) .eightyk-chatbot-button-wrapper.eightyk-chatbot-button-wrapper { bottom: 156px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .a11y-toolbar { transition: none; }
+}
+
+/* ---------- Improved view only ---------- */
+
+/* Fixes 1 and 2 (contrast) are applied by toggle.js, which recolours only the elements that use the failing colours. */
+
+/* Fix 3: links inside text are underlined, not told apart by colour alone */
+html.a11y-improved p a:not(.btn):not(.card__anchor),
+html.a11y-improved li a:not(.btn),
+html.a11y-improved figcaption a,
+html.a11y-improved small a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+html.a11y-improved .navbar li a,
+html.a11y-improved #sidebar-toc__contents a { text-decoration: none; }
+
+/* Fix 4: visible keyboard focus everywhere */
+html.a11y-improved :focus-visible {
+  outline: 3px solid #00586a !important;
+  outline-offset: 2px !important;
+}
+html.a11y-improved .navbar :focus-visible,
+html.a11y-improved footer :focus-visible { outline-color: #ffd166 !important; }
+
+/* Fix 5: skip link */
+.a11y-skip {
+  position: absolute;
+  left: 16px;
+  top: -64px;
+  z-index: 2147483001;
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: #1f2427;
+  color: #ffffff !important;
+  font: 600 16px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  text-decoration: none !important;
+}
+.a11y-skip:focus { top: 16px; }
+
+/* Fix 9: FAQ toggles look and act like buttons */
+html.a11y-improved .panel-title [role="button"] { cursor: pointer; }
+
+/* Fix 12: visible label on the email field (Speak with us) */
+html.a11y-improved .swu .formstack__instance label:not(.fsHiddenField) > .fsLabel:not(.fsHidden) {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  margin-bottom: 6px;
+  font-size: 15px;
+  color: #2b2f31;
+}

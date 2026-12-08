@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" font-family="-apple-system, Segoe UI, Arial, sans-serif">
+  <rect width="640" height="380" fill="#ffffff"/>
+  <text x="20" y="28" font-size="17" font-weight="700" fill="#1c262b">Length of tasks AI agents complete (50% success rate)</text>
+  <text x="20" y="50" font-size="13" fill="#4f5b62">Log scale. Illustrative redraw for the redesign mock, values approximate.</text>
+  <g stroke="#c9d1d5" stroke-width="1">
+    <line x1="90" y1="320" x2="610" y2="320"/>
+    <line x1="90" y1="260" x2="610" y2="260"/>
+    <line x1="90" y1="200" x2="610" y2="200"/>
+    <line x1="90" y1="140" x2="610" y2="140"/>
+    <line x1="90" y1="80" x2="610" y2="80"/>
+  </g>
+  <g font-size="13" fill="#1c262b" text-anchor="end">
+    <text x="82" y="324">1 sec</text>
+    <text x="82" y="264">10 sec</text>
+    <text x="82" y="204">1 min</text>
+    <text x="82" y="144">10 min</text>
+    <text x="82" y="84">1 hour</text>
+  </g>
+  <g font-size="13" fill="#1c262b" text-anchor="middle">
+    <text x="110" y="345">2019</text>
+    <text x="210" y="345">2020</text>
+    <text x="310" y="345">2021</text>
+    <text x="410" y="345">2022</text>
+    <text x="510" y="345">2023</text>
+    <text x="600" y="345">2025</text>
+  </g>
+  <line x1="110" y1="300" x2="600" y2="78" stroke="#00788a" stroke-width="3" stroke-dasharray="8 6"/>
+  <g fill="#00788a" stroke="#ffffff" stroke-width="2">
+    <circle cx="110" cy="302" r="7"/>
+    <circle cx="230" cy="262" r="7"/>
+    <circle cx="420" cy="222" r="7"/>
+    <circle cx="510" cy="150" r="7"/>
+    <circle cx="560" cy="110" r="7"/>
+    <circle cx="600" cy="80" r="7"/>
+  </g>
+  <text x="400" y="372" font-size="13" fill="#4f5b62" text-anchor="middle">Model release date. Trend: doubling about every 7 months.</text>
+</svg>
